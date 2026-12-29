@@ -22,7 +22,8 @@ const unsigned rc_num_apps = 0;
 const RcApp rc_focus_syms[1] = {};
 const unsigned rc_num_focus_syms = 0;
 EOF
-echo 'inline unsigned PortableOverlayBase(int) { return 0; }' > "$t/tables/portable_images.h"
+# Omit portable_images.h: main.cpp provides both zero-valued overlay helpers
+# when no portable metadata is supplied. Do not create a partial header.
 unset SSR_GBA_DIR FULLDEX_GOOGLE_CLIENT_FILE
 export FD_IOS_PROBE=1
 bash tools/ios/build_all.sh "$t/tables" "" docs/fulldex-icon.png

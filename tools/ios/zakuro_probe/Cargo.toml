@@ -1,0 +1,12 @@
+[package]
+name = "fulldex-zakuro-probe"
+version = "0.1.0"
+edition = "2021"
+publish = false
+
+[lib]
+crate-type = ["staticlib", "rlib"]
+
+[dependencies]
+zakuro-core.workspace = true
+recomp-abi.workspace = true
