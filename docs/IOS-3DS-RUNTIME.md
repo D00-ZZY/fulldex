@@ -9,6 +9,12 @@ Target: the existing `ios/3ds-runtime` branch, initially Ultra Sun (title
 unchanged. No commercial game files, generated guest code, saves or keys go in
 this repository or public build artifacts.
 
+## Ultra Sun black-screen diagnostic (1.9.3, iPhone 16 Pro)
+
+The user supplied the launcher and engine logs. The launcher presents a Metal frame and opens a second SDL window; the engine loads the decrypted Ultra Sun title, enters `LangSelect`, initializes HLE audio, and continues rendering internal frames. Its OpenGL ES initialization reports missing `libEGL.dylib` and explicitly falls back to software. Later emulation speed drops to 53% with 83% GPU wait. The logs do not prove the missing library is the sole cause of a black display. Do not alter the ROM or saves.
+
+The official IPA contains MoltenVK and the shipped binary exposes `Graphics API`, `Vulkan`, and `OpenGL ES` settings. First test Vulkan via the pause menu and restart. If menus cannot display, preserve the existing shared engine `settings.toml` and investigate setting the `graphics` key to `Vulkan` (case-sensitive enum identified in the released binary; confirm on actual config before changing). Compare engine logs after restart, specifically renderer initialization and whether the language screen appears. If Vulkan still produces a black display despite internal frames, isolate the SDL window/presentation path before adding ANGLE. The upstream `ci/angle-ios` branch has a successful ARM64 Metal ANGLE build workflow, but no downloadable retained artifact was found. No arbitrary dylibs should be injected or re-signed into the production app.
+
 ## Source availability and limits
 
 - FullDex's launcher invokes separate `omega-nx` programs on desktop and
