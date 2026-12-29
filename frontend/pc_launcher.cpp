@@ -49,6 +49,9 @@
 #include "launcher.h"
 #include "diagnostics.h" // (REPORT A BUG: the version, the device and the end of game.log)
 #include "n3ds.h" // (Omega Ruby and Alpha Sapphire: listed and started)
+#ifdef SSR_IOS
+#include "ios_3ds_probe.h"
+#endif
 #include "now_playing.h" // (the music bar on the home screen)
 #include "discord_presence.h" // (Discord shows "In the launcher" or the game being played; needs an Application ID)
 #include "cloud_autosync.h"
@@ -580,7 +583,13 @@ std::vector<Launcher::Game> FindGames(const Folders& fo, std::map<std::string, s
         if (!d) continue;
         std::vector<std::string> names;
         while (dirent* e = readdir(d))
+        {
             if (Launcher::EndsWithNds(e->d_name)) names.push_back(e->d_name);
+#ifdef SSR_IOS
+            else if (N3ds::EndsWith(e->d_name, ".3ds"))
+                fprintf(stderr, "[ios-3ds] %s\n", N3ds::IosProbe(dir + "/" + e->d_name).c_str());
+#endif
+        }
         closedir(d);
         std::sort(names.begin(), names.end());
         for (const std::string& n : names)
