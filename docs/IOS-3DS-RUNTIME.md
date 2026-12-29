@@ -1,5 +1,9 @@
 # FullDex iOS: Ultra Sun foundation
 
+## Current direction (2026-12-28)
+
+The upstream **v1.9.3 iOS IPA actually includes experimental 3DS support**, despite the main README still describing it as coming later. Verified directly from the official archive: its `3ds/VERSIONS.txt` says `MoltenVK v1.4.0, engine c91a522, interpreter only`, and it includes the Ultra Sun title profile and MoltenVK framework. The stock archive does not contain an Ultra Sun AOT game framework. Run `python3 tools/ios/verify_upstream_beta.py <ipa>` to distinguish this beta from our separate launcher-only probe. The upstream `v1.9.3` source has the existing **Put On My iPhone** builder, targeting an iOS ARM64 framework from the player's own dump with the 1.9.1 tools (Linux and Windows). The Linux kit and its compiler and linker were verified available and runnable; an actual game-specific build has not been tested. Keep generated guest code and dumps private. The upstream 2.0 development branch also has an iOS engine-linking path, but the specific `ios-engine-kit.tar.xz` and pocket-native engine revision are not publicly available at the checked URLs. Do not claim that the public Zakuro replacement is needed or superior: the alternate runtime experiment below is on hold. The current device report is a black screen on Ultra Sun launch; obtain `game.log` and the game's `3ds/<title id>/data/log.txt` if present, distinguish startup/title movie versus renderer versus AOT/guest execution, and confirm actual IPA version before modifying the engine.
+
 Target: the existing `ios/3ds-runtime` branch, initially Ultra Sun (title
 `00040000001B5000`). Keep the existing DS implementation and normal app bundle
 unchanged. No commercial game files, generated guest code, saves or keys go in
