@@ -73,7 +73,13 @@ cp tools/platinum/ADAE.txt "$DATA/funcs/ADAE.txt" # Diamond: Platinum's names (t
 # The other languages' tables (tools/versions: Spanish White, Platinum, ...), from the English ones.
 python3 tools/shift_table.py --all "$DATA/funcs"
 cp tools/regions/*.txt "$DATA/funcs/"
-python3 tools/regions/package_profiles.py --funcs "$DATA/funcs" --portable "$TABLES/rc_portable.cpp"
+APP_ID=io.github.mamesj.pokemonds
+if [ "${FD_IOS_PROBE:-0}" = 1 ]; then
+    APP_ID=io.github.d00-zzy.fulldexprobe
+    python3 tools/regions/package_profiles.py --funcs "$DATA/funcs"
+else
+    python3 tools/regions/package_profiles.py --funcs "$DATA/funcs" --portable "$TABLES/rc_portable.cpp"
+fi
 
 if [ "$TARGET" = simulator ]; then
     SDK=iphonesimulator
@@ -107,7 +113,7 @@ if [ -n "${SSR_GBA_DIR:-}" ]; then
     say "GBA games too: $SSR_GBA_DIR"
 fi
 cmake -S . -B "$BUILD" "${OPTS[@]}" >/dev/null
-ninja -C "$BUILD" ssrecomp
+ninja -C "$BUILD" -j "${FD_JOBS:-4}" ssrecomp
 
 say "The app"
 DIST="$HERE/build-ios-dist"
@@ -154,7 +160,7 @@ cat > "$APP/Info.plist" <<PLIST
 <key>CFBundleInfoDictionaryVersion</key><string>6.0</string>
 <key>CFBundleName</key><string>Pokemon Fulldex</string>
 <key>CFBundleDisplayName</key><string>Pokemon Fulldex</string>
-<key>CFBundleIdentifier</key><string>io.github.mamesj.pokemonds</string>
+<key>CFBundleIdentifier</key><string>$APP_ID</string>
 <key>CFBundleExecutable</key><string>pokemon-ds-wide</string>
 <key>CFBundlePackageType</key><string>APPL</string>
 <key>CFBundleShortVersionString</key><string>1.0</string>
