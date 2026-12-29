@@ -23,7 +23,12 @@ def write(directory, builds):
     for asset in sorted(directory.iterdir()):
         if not asset.is_file() or not asset.name.startswith('pokemon-ds-wide-'): continue
         if not asset.name.endswith(('.zip','.tar.gz','.AppImage','.apk','.ipa')): continue
-        digest=hashlib.file_digest(asset.open('rb'),'sha256').hexdigest()
+        # Python 3.9/3.10 do not have hashlib.file_digest (added in 3.11).
+        checksum=hashlib.sha256()
+        with asset.open('rb') as stream:
+            for block in iter(lambda: stream.read(1024 * 1024), b''):
+                checksum.update(block)
+        digest=checksum.hexdigest()
         lines.append(digest+'  '+asset.name)
         epoch=supplied.get(asset.name)
         if epoch is None and previous.get(asset.name)==digest: epoch=versions.get(asset.name)
