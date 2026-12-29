@@ -2,7 +2,6 @@
 #include <fstream>
 #include <string>
 #include <unistd.h>
-#include "../frontend/n3ds.h"
 #include "../frontend/ios_3ds_probe.h"
 int main() {
     char path[] = "/tmp/fulldex-XXXXXX";
