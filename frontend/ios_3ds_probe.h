@@ -1,5 +1,6 @@
 // Metadata only. No save sync or launch until an iOS runtime is linked.
 #pragma once
+#include "n3ds_titles.h"
 #include <cstdio>
 #include <cstring>
 #include <string>
